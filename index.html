@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Letra da Minha Vida | Músicas Personalizadas com IA</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Sharp" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <nav class="brutal-nav">
+        <div class="logo">LETRA<span class="highlight">DA MINHA VIDA</span>.</div>
+        <div class="menu">
+            <button onclick="router('home')" class="nav-btn">INÍCIO</button>
+            <button onclick="router('create')" class="nav-btn cta-pulse">CRIAR MÚSICA</button>
+        </div>
+    </nav>
+
+    <main id="app">
+        
+        <section id="home" class="view active">
+            <div class="hero">
+                <h1 class="glitch-text">SUA HISTÓRIA.<br>UMA MÚSICA.<br>ETERNA.</h1>
+                <p class="subtitle">Transformamos memórias em hits personalizados. Do brega ao rock, do choro ao riso. Produção profissional via IA + Curadoria Humana.</p>
+                <div class="hero-actions">
+                    <button onclick="router('create')" class="brutal-btn primary">COMEÇAR AGORA - R$ 97,00</button>
+                    <button onclick="scrollToDemo()" class="brutal-btn secondary">OUVIR EXEMPLOS</button>
+                </div>
+            </div>
+
+            <div class="social-proof">
+                <div class="ticker-wrap">
+                    <div class="ticker">
+                        <div class="ticker__item">CASAMENTOS • </div>
+                        <div class="ticker__item">ANIVERSÁRIOS • </div>
+                        <div class="ticker__item">PEDIDOS DE DESCULPA • </div>
+                        <div class="ticker__item">CHÁ REVELAÇÃO • </div>
+                        <div class="ticker__item">DIA DOS NAMORADOS • </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="demos" class="demos-grid">
+                <div class="brutal-card">
+                    <div class="card-header">
+                        <span class="badge">MPB</span>
+                        <h3>Para a Vó Maria</h3>
+                    </div>
+                    <div class="audio-visualizer">
+                        <div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div>
+                    </div>
+                    <button class="play-btn material-icons-sharp">play_arrow</button>
+                </div>
+                
+                <div class="brutal-card">
+                    <div class="card-header">
+                        <span class="badge" style="background:var(--neon-blue)">ROCK</span>
+                        <h3>Aniversário do Pedro</h3>
+                    </div>
+                    <div class="audio-visualizer">
+                        <div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div>
+                    </div>
+                    <button class="play-btn material-icons-sharp">play_arrow</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="create" class="view">
+            <div class="wizard-container">
+                <div class="progress-bar">
+                    <div class="fill" id="progressFill"></div>
+                </div>
+
+                <form id="songForm" onsubmit="handleSubmit(event)">
+                    <div class="step active-step" data-step="1">
+                        <h2>Pra quem é a música?</h2>
+                        <div class="radio-group">
+                            <label class="brutal-radio">
+                                <input type="radio" name="target" value="amor" checked>
+                                <span>Meu Amor</span>
+                            </label>
+                            <label class="brutal-radio">
+                                <input type="radio" name="target" value="familia">
+                                <span>Família</span>
+                            </label>
+                            <label class="brutal-radio">
+                                <input type="radio" name="target" value="amigo">
+                                <span>Amigo(a)</span>
+                            </label>
+                            <label class="brutal-radio">
+                                <input type="radio" name="target" value="pet">
+                                <span>Pet</span>
+                            </label>
+                        </div>
+                        <button type="button" onclick="nextStep(2)" class="brutal-btn primary full">PRÓXIMO</button>
+                    </div>
+
+                    <div class="step" data-step="2">
+                        <h2>Qual o estilo musical?</h2>
+                        <select id="genre" class="brutal-input">
+                            <option value="mpb">MPB Acústico (Tipo Anavitória)</option>
+                            <option value="sertanejo">Sertanejo Romântico</option>
+                            <option value="rock">Rock Nacional (Tipo Legião)</option>
+                            <option value="pagode">Pagode Anos 90</option>
+                            <option value="lofi">Lo-Fi Chill</option>
+                        </select>
+                        <button type="button" onclick="nextStep(3)" class="brutal-btn primary full">PRÓXIMO</button>
+                        <button type="button" onclick="prevStep(1)" class="brutal-btn secondary full">VOLTAR</button>
+                    </div>
+
+                    <div class="step" data-step="3">
+                        <h2>Conte a história (Detalhes importam!)</h2>
+                        <textarea class="brutal-textarea" placeholder="Ex: Nos conhecemos na fila do pão, ela odeia coentro, nosso cachorro chama Bob..."></textarea>
+                        <button type="submit" class="brutal-btn action full">FINALIZAR PEDIDO</button>
+                        <button type="button" onclick="prevStep(2)" class="brutal-btn secondary full">VOLTAR</button>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+        <section id="success" class="view">
+            <div class="hero">
+                <h1>PEDIDO RECEBIDO!</h1>
+                <p>Nossa IA e compositores já estão trabalhando na sua faixa.</p>
+                <div class="order-id">ID: #LMW-2026-X99</div>
+                <button onclick="router('home')" class="brutal-btn secondary">VOLTAR AO INÍCIO</button>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
